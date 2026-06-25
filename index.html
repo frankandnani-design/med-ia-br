@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>med.ia.br — Domínio Ultra-Premium à Venda | Medicina + IA</title>
+  <meta name="description" content="med.ia.br — o domínio definitivo para medicina e inteligência artificial no Brasil. Ultra-premium, irrepetível. Disponível para aquisição." />
+  <meta property="og:title" content="med.ia.br — Medicina + IA. O domínio definitivo." />
+  <meta property="og:description" content="med.ia.br combina a palavra mais poderosa da saúde com a extensão oficial de IA do Brasil. Mercado de R$700B. Ultra-premium à venda." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-695HDCTS63"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-695HDCTS63');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent:        #00C8B4;
+      --accent-2:      #00897B;
+      --accent-3:      #00E5D3;
+      --accent-dim:    rgba(0,200,180,0.09);
+      --accent-glow:   rgba(0,200,180,0.18);
+      --red:           #FF4C6A;
+      --red-dim:       rgba(255,76,106,0.12);
+      --dark:          #010D0C;
+      --dark-2:        #051411;
+      --dark-3:        #0A1F1C;
+      --dark-card:     #0C1E1B;
+      --text:          #E8F5F3;
+      --text-dim:      rgba(232,245,243,0.45);
+      --text-mid:      rgba(232,245,243,0.75);
+      --border:        rgba(0,200,180,0.15);
+      --border-strong: rgba(0,200,180,0.35);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* NOISE TEXTURE */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.4;
+    }
+
+    /* AMBIENT GLOW */
+    .glow-top {
+      position: fixed;
+      width: 1200px; height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(0,200,180,0.055) 0%, transparent 65%);
+      top: -400px; left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none; z-index: 0;
+    }
+    .glow-bottom {
+      position: fixed;
+      width: 900px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(0,137,123,0.04) 0%, transparent 65%);
+      bottom: -300px; right: -200px;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* GRID PATTERN */
+    .grid-bg {
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,200,180,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,180,0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none; z-index: 0;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 100%);
+    }
+
+    /* ===================== ECG ANIMATION ===================== */
+    .ecg-wrap {
+      display: flex; justify-content: center;
+      margin-bottom: 40px;
+      height: 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ecg-svg {
+      width: 320px; height: 64px;
+      overflow: visible;
+    }
+
+    .ecg-line {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 6px var(--accent));
+    }
+
+    .ecg-path {
+      stroke-dasharray: 800;
+      stroke-dashoffset: 800;
+      animation: drawECG 2.4s cubic-bezier(0.4,0,0.2,1) forwards, loopECG 3s 2.4s linear infinite;
+    }
+
+    @keyframes drawECG {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes loopECG {
+      0%   { stroke-dashoffset: 0; opacity: 1; }
+      85%  { stroke-dashoffset: 0; opacity: 1; }
+      95%  { opacity: 0.3; }
+      100% { stroke-dashoffset: 800; opacity: 1; }
+    }
+
+    .ecg-dot {
+      fill: var(--accent);
+      filter: drop-shadow(0 0 8px var(--accent));
+      animation: pulseDot 3s 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { r: 3; opacity: 0.9; }
+      50%       { r: 5; opacity: 1; }
+    }
+
+    /* ===================== LAYOUT ===================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header { padding: 36px 0 0; text-align: center; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center; gap: 8px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 56px;
+    }
+
+    .badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 10px #4ADE80;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* ===================== HERO ===================== */
+    .hero { padding: 0 0 72px; text-align: center; }
+
+    .tier-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      border-radius: 8px;
+      padding: 4px 14px;
+      font-size: 11px; font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #010D0C;
+      margin-bottom: 24px;
+    }
+
+    .domain-display {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .domain-name {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: clamp(96px, 20vw, 192px);
+      font-weight: 700;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #00E5D3 0%, #00C8B4 35%, #00897B 75%, #004D40 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+    }
+
+    .domain-name-blur {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: clamp(96px, 20vw, 192px);
+      font-weight: 700;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+      position: absolute; inset: 0;
+      filter: blur(40px);
+      opacity: 0.22;
+      z-index: 0;
+      -webkit-text-fill-color: var(--accent);
+    }
+
+    .domain-ext {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: clamp(24px, 5vw, 48px);
+      font-weight: 600;
+      color: var(--text-mid);
+      letter-spacing: 0.01em;
+      margin-bottom: 14px;
+    }
+
+    .domain-meta {
+      font-size: 12px; color: var(--text-dim);
+      font-weight: 400; letter-spacing: 0.12em;
+      text-transform: uppercase; margin-bottom: 48px;
+    }
+
+    /* CROSS ICON */
+    .med-cross {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 48px; height: 48px;
+      position: relative;
+      margin-bottom: 36px;
+    }
+
+    .med-cross::before,
+    .med-cross::after {
+      content: '';
+      position: absolute;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    .med-cross::before { width: 8px; height: 48px; }
+    .med-cross::after  { width: 48px; height: 8px; }
+
+    .med-cross-glow {
+      position: absolute; inset: -16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+      animation: crossPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes crossPulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50%       { opacity: 1;   transform: scale(1.15); }
+    }
+
+    .hero-headline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(24px, 4.5vw, 40px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      max-width: 740px;
+      margin-left: auto; margin-right: auto;
+    }
+
+    .hero-headline em { font-style: normal; color: var(--accent); }
+
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 17px);
+      color: var(--text-dim);
+      line-height: 1.75;
+      max-width: 580px;
+      margin: 0 auto 60px;
+    }
+
+    .hero-sub strong { color: var(--text-mid); }
+
+    /* ===================== STATS BAR ===================== */
+    .stats {
+      display: flex;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--dark-2);
+      overflow: hidden;
+      max-width: 780px;
+      margin: 0 auto 96px;
+    }
+
+    .stat {
+      flex: 1; padding: 28px 12px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(18px, 3.5vw, 30px);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 10.5px; color: var(--text-dim);
+      text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;
+    }
+
+    /* ===================== DIVIDER ===================== */
+    .divider {
+      display: flex; align-items: center; gap: 16px; margin: 0 0 56px;
+    }
+
+    .divider-line { flex: 1; height: 1px; background: var(--border); }
+
+    .divider-label {
+      font-size: 11px; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.16em; white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700; margin-bottom: 36px; text-align: center;
+    }
+
+    /* ===================== MARKET SPOTLIGHT ===================== */
+    .market-spotlight {
+      background: linear-gradient(135deg, var(--dark-2) 0%, var(--dark-3) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 48px 40px;
+      margin-bottom: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .market-spotlight::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,200,180,0.06), transparent 70%);
+      pointer-events: none;
+    }
+
+    .market-spotlight::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,76,106,0.04), transparent 70%);
+      pointer-events: none;
+    }
+
+    .market-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 700; margin-bottom: 8px; text-align: center;
+    }
+
+    .market-sub {
+      color: var(--text-dim); font-size: 15px;
+      text-align: center; margin-bottom: 40px;
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .market-item {
+      background: var(--dark-card);
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .market-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(22px, 4vw, 36px);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .market-num.red { color: var(--red); }
+
+    .market-label {
+      font-size: 13px; font-weight: 600; margin-bottom: 4px;
+    }
+
+    .market-desc { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+
+    /* ===================== USE CASES ===================== */
+    .usecases {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 80px;
+    }
+
+    .usecase-card {
+      background: var(--dark-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .usecase-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .usecase-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 0 1px var(--border-strong);
+    }
+
+    .usecase-card:hover::before { opacity: 1; }
+
+    .usecase-icon-wrap {
+      width: 48px; height: 48px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .usecase-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .usecase-desc  { font-size: 13.5px; color: var(--text-dim); line-height: 1.65; }
+    .usecase-tag   {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 10.5px; font-weight: 700;
+      color: var(--accent-2);
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ===================== PREMIUM FEATURES ===================== */
+    .premium-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 80px;
+    }
+
+    .premium-item {
+      background: var(--dark-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 20px;
+      display: flex; align-items: flex-start; gap: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .premium-item:hover { border-color: var(--border-strong); }
+
+    .premium-check {
+      color: var(--accent); font-size: 20px;
+      flex-shrink: 0; margin-top: 1px;
+      line-height: 1;
+    }
+
+    .premium-text { font-size: 14px; color: var(--text-dim); line-height: 1.55; }
+    .premium-text strong { color: var(--text); display: block; font-weight: 600; margin-bottom: 3px; font-size: 15px; }
+
+    /* ===================== COMPARISON ===================== */
+    .comparison {
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 80px;
+    }
+
+    .comparison-header {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      background: var(--dark-3);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comparison-cell {
+      padding: 14px 20px;
+      font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .comparison-cell.highlight {
+      color: var(--accent);
+      background: var(--accent-dim);
+      text-align: center;
+      border-left: 1px solid var(--border);
+    }
+
+    .comparison-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comparison-row:last-child { border-bottom: none; }
+
+    .comparison-row .comparison-cell {
+      font-size: 14px; font-weight: 400; color: var(--text-mid);
+      text-transform: none; letter-spacing: 0;
+      border: none;
+      padding: 16px 20px;
+    }
+
+    .comparison-row .comparison-cell.value {
+      text-align: center;
+      border-left: 1px solid var(--border);
+    }
+
+    .comparison-row .comparison-cell.highlight-val {
+      text-align: center;
+      background: var(--accent-dim);
+      border-left: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .check-yes  { color: var(--accent); font-size: 18px; font-weight: 700; }
+    .check-no   { color: var(--text-dim); opacity: 0.3; font-size: 18px; }
+    .check-part { color: #F59E0B; font-size: 14px; font-weight: 600; }
+
+    /* ===================== CTA ===================== */
+    .cta-section {
+      background: linear-gradient(135deg, var(--dark-2), var(--dark-3));
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 64px 40px;
+      text-align: center;
+      margin-bottom: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -120px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,200,180,0.07), transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta-cross {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 56px; height: 56px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-cross::before, .cta-cross::after {
+      content: ''; position: absolute; background: var(--accent); border-radius: 2px;
+    }
+    .cta-cross::before { width: 6px; height: 32px; }
+    .cta-cross::after  { width: 32px; height: 6px; }
+
+    .cta-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(24px, 4.5vw, 38px);
+      font-weight: 700; margin-bottom: 12px;
+      position: relative; z-index: 1;
+    }
+
+    .cta-sub {
+      color: var(--text-dim); font-size: 16px;
+      margin-bottom: 40px; line-height: 1.7;
+      max-width: 500px; margin-left: auto; margin-right: auto;
+      position: relative; z-index: 1;
+    }
+
+    .cta-email-block {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: rgba(0,200,180,0.07);
+      border: 1.5px solid var(--accent);
+      border-radius: 14px;
+      padding: 20px 32px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+      text-decoration: none;
+      position: relative; z-index: 1;
+    }
+
+    .cta-email-block:hover {
+      background: rgba(0,200,180,0.14);
+      box-shadow: 0 0 48px rgba(0,200,180,0.2), 0 0 0 1px var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .cta-email-icon {
+      width: 40px; height: 40px;
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .cta-email-text {
+      font-size: clamp(15px, 2.5vw, 19px);
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .cta-hint {
+      font-size: 13px; color: var(--text-dim);
+      position: relative; z-index: 1;
+    }
+
+    .copy-feedback {
+      display: none; font-size: 13px; color: #4ADE80; margin-top: 10px; font-weight: 600;
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      text-align: center;
+    }
+
+    .footer-text { font-size: 13px; color: var(--text-dim); line-height: 2; }
+    .footer-domain { color: var(--accent); font-weight: 700; }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 700px) {
+      .stats { flex-direction: column; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat:last-child { border-bottom: none; }
+      .market-grid { grid-template-columns: 1fr; }
+      .market-item { border-bottom: 1px solid var(--border); }
+      .market-item:last-child { border-bottom: none; }
+      .cta-section { padding: 40px 20px; }
+      .market-spotlight { padding: 36px 20px; }
+      .comparison-header,
+      .comparison-row { grid-template-columns: 1.5fr 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-top"></div>
+  <div class="glow-bottom"></div>
+  <div class="grid-bg"></div>
+
+  <div class="container">
+
+    <header>
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Domínio disponível para venda
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+
+      <!-- ECG Animation -->
+      <div class="ecg-wrap">
+        <svg class="ecg-svg" viewBox="0 0 320 64" xmlns="http://www.w3.org/2000/svg">
+          <!-- Flat line, spike, flat, QRS complex, flat -->
+          <polyline class="ecg-line ecg-path"
+            points="
+              0,32
+              60,32
+              70,32
+              76,12
+              80,52
+              86,8
+              92,56
+              96,32
+              110,32
+              120,28
+              128,32
+              140,32
+              200,32
+              210,32
+              216,12
+              220,52
+              226,8
+              232,56
+              236,32
+              250,32
+              260,28
+              268,32
+              280,32
+              320,32
+            "
+          />
+          <circle class="ecg-dot" cx="320" cy="32" r="3" />
+        </svg>
+      </div>
+
+      <div class="tier-badge">
+        ✦ Ultra-Premium · Medicina + IA
+      </div>
+
+      <div class="domain-display">
+        <div class="domain-name-blur" aria-hidden="true">med</div>
+        <div class="domain-name">med</div>
+      </div>
+      <div class="domain-ext">.ia.br</div>
+      <p class="domain-meta">Domínio Ultra-Premium · Registro.br Oficial · Extensão Oficial de IA</p>
+
+      <h1 class="hero-headline">
+        O domínio que une <em>medicina</em> e inteligência<br />artificial no Brasil — para sempre.
+      </h1>
+      <p class="hero-sub">
+        <strong>med</strong> — a sílaba universal da medicina, reconhecida em todos os idiomas.<br />
+        <strong>.ia.br</strong> — extensão oficial de Inteligência Artificial do Registro.br.<br />
+        Três letras. Conceito absoluto. Irrepetível.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Letras · Máxima memorabilidade</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">R$700B</div>
+          <div class="stat-label">Mercado saúde Brasil</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">.ia.br</div>
+          <div class="stat-label">Extensão oficial IA</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">500k+</div>
+          <div class="stat-label">Médicos ativos no Brasil</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">1 único</div>
+          <div class="stat-label">Nunca haverá outro</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKET SPOTLIGHT -->
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-label">O mercado por trás do domínio</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="market-spotlight">
+      <h2 class="market-title">IA na medicina é o maior mercado do século</h2>
+      <p class="market-sub">Quem detém <strong style="color:var(--accent)">med.ia.br</strong> está no centro de uma transformação de trilhões de reais.</p>
+
+      <div class="market-grid">
+        <div class="market-item">
+          <div class="market-num">R$700B</div>
+          <div class="market-label">Setor de saúde BR</div>
+          <div class="market-desc">O maior mercado do Brasil, maior que agro e serviços financeiros combinados</div>
+        </div>
+        <div class="market-item">
+          <div class="market-num">45%</div>
+          <div class="market-label">Crescimento IA Saúde/ano</div>
+          <div class="market-desc">CAGR projetado para HealthTech + IA no Brasil até 2030 (Deloitte, 2024)</div>
+        </div>
+        <div class="market-item">
+          <div class="market-num">200M</div>
+          <div class="market-label">Pacientes SUS</div>
+          <div class="market-desc">Maior sistema público de saúde do mundo em processo de digitalização acelerada</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USE CASES -->
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-label">Aplicações estratégicas</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <h2 class="section-title">Quem precisa de med.ia.br?</h2>
+
+    <div class="usecases">
+      <div class="usecase-card">
+        <div class="usecase-icon-wrap">🩻</div>
+        <div class="usecase-title">Diagnóstico por Imagem com IA</div>
+        <p class="usecase-desc">Plataforma de análise de radiografias, tomografias e ressonâncias via IA. Detecta tumores, fraturas e anomalias com precisão superior ao humano.</p>
+        <span class="usecase-tag">HealthTech · Bilhões</span>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon-wrap">💊</div>
+        <div class="usecase-title">Drug Discovery & Pharma IA</div>
+        <p class="usecase-desc">Aceleração de descoberta de novos medicamentos com modelos de linguagem molecular. O que levava 10 anos agora leva meses. Mercado global de US$4T.</p>
+        <span class="usecase-tag">Pharma · DeepTech</span>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon-wrap">🩺</div>
+        <div class="usecase-title">Telemedicina & Triagem IA</div>
+        <p class="usecase-desc">Assistente médico inteligente para triagem, anamnese automatizada e suporte a decisão clínica. Resolve o gap de 120 mil médicos que o Brasil precisa.</p>
+        <span class="usecase-tag">Telemedicina · SaaS</span>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon-wrap">🧬</div>
+        <div class="usecase-title">Genômica & Medicina de Precisão</div>
+        <p class="usecase-desc">IA para análise de genoma, predição de doenças hereditárias e personalização de tratamentos. A fronteira mais quente da medicina moderna.</p>
+        <span class="usecase-tag">Genômica · B2B</span>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon-wrap">🏥</div>
+        <div class="usecase-title">Gestão Hospitalar Inteligente</div>
+        <p class="usecase-desc">Otimização de leitos, escalonamento de equipes, predição de demanda de UTI e controle de estoque de medicamentos com machine learning.</p>
+        <span class="usecase-tag">Hospital · Enterprise</span>
+      </div>
+      <div class="usecase-card">
+        <div class="usecase-icon-wrap">🧠</div>
+        <div class="usecase-title">Saúde Mental & IA Terapêutica</div>
+        <p class="usecase-desc">Plataforma de saúde mental com IA empática — triagem de ansiedade, depressão e burnout. Setor com demanda reprimida de 50M de brasileiros.</p>
+        <span class="usecase-tag">MentalHealth · D2C</span>
+      </div>
+    </div>
+
+    <!-- COMPARISON TABLE -->
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-label">Comparativo de domínios</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <h2 class="section-title">Por que med.ia.br supera todas as alternativas?</h2>
+
+    <div class="comparison">
+      <div class="comparison-header">
+        <div class="comparison-cell">Critério</div>
+        <div class="comparison-cell value">medicina.com.br</div>
+        <div class="comparison-cell highlight">med.ia.br</div>
+      </div>
+      <div class="comparison-row">
+        <div class="comparison-cell">Comprimento do domínio</div>
+        <div class="comparison-cell value" style="color:var(--text-dim)">13 letras</div>
+        <div class="comparison-cell highlight-val">3 letras</div>
+      </div>
+      <div class="comparison-row">
+        <div class="comparison-cell">Extensão IA oficial (NIC.br)</div>
+        <div class="comparison-cell value"><span class="check-no">✕</span></div>
+        <div class="comparison-cell highlight-val"><span class="check-yes">✓</span></div>
+      </div>
+      <div class="comparison-row">
+        <div class="comparison-cell">Memorabilidade imediata</div>
+        <div class="comparison-cell value"><span class="check-part">Médio</span></div>
+        <div class="comparison-cell highlight-val"><span class="check-yes">Máximo</span></div>
+      </div>
+      <div class="comparison-row">
+        <div class="comparison-cell">Posicionamento IA nativo</div>
+        <div class="comparison-cell value"><span class="check-no">✕</span></div>
+        <div class="comparison-cell highlight-val"><span class="check-yes">✓</span></div>
+      </div>
+      <div class="comparison-row">
+        <div class="comparison-cell">Reconhecimento internacional</div>
+        <div class="comparison-cell value"><span class="check-no">✕</span></div>
+        <div class="comparison-cell highlight-val"><span class="check-yes">✓</span></div>
+      </div>
+      <div class="comparison-row">
+        <div class="comparison-cell">Unicidade absoluta</div>
+        <div class="comparison-cell value"><span class="check-no">✕</span></div>
+        <div class="comparison-cell highlight-val"><span class="check-yes">1 de 1</span></div>
+      </div>
+    </div>
+
+    <!-- WHY PREMIUM -->
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-label">Por que é ultra-premium</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <h2 class="section-title">Ativos únicos deste domínio</h2>
+
+    <div class="premium-grid">
+      <div class="premium-item">
+        <span class="premium-check">◆</span>
+        <div class="premium-text">
+          <strong>Palavra real, não sigla</strong>
+          "med" é uma palavra reconhecida em português, inglês, espanhol e em dezenas de línguas. Expansão global sem rebranding.
+        </div>
+      </div>
+      <div class="premium-item">
+        <span class="premium-check">◆</span>
+        <div class="premium-text">
+          <strong>Extensão oficial de IA</strong>
+          .ia.br é a extensão homologada pelo NIC.br exclusivamente para Inteligência Artificial — autoridade máxima no setor.
+        </div>
+      </div>
+      <div class="premium-item">
+        <span class="premium-check">◆</span>
+        <div class="premium-text">
+          <strong>Mercado de R$700B</strong>
+          Saúde é o maior setor da economia brasileira. IA médica cresce 45% ao ano. Nenhum outro vertical tem essa escala.
+        </div>
+      </div>
+      <div class="premium-item">
+        <span class="premium-check">◆</span>
+        <div class="premium-text">
+          <strong>3 letras, recall instantâneo</strong>
+          Comprimento mínimo para uma palavra semântica. Mais fácil de lembrar do que qualquer URL alternativa.
+        </div>
+      </div>
+      <div class="premium-item">
+        <span class="premium-check">◆</span>
+        <div class="premium-text">
+          <strong>SEO de autoridade máxima</strong>
+          "med" + ".ia" + ".br" cobre as principais palavras-chave de saúde e IA. Autoridade de domínio instantânea.
+        </div>
+      </div>
+      <div class="premium-item">
+        <span class="premium-check">◆</span>
+        <div class="premium-text">
+          <strong>Unicidade permanente</strong>
+          Só existe um med.ia.br no universo. Não haverá outro. O comprador detém esse ativo para sempre.
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <section class="cta-section" id="contato">
+      <div class="cta-cross"></div>
+      <h2 class="cta-title">Adquira med.ia.br</h2>
+      <p class="cta-sub">
+        Negociação direta com o titular.<br />
+        Transferência via Registro.br com toda a segurança jurídica.
+      </p>
+
+      <a class="cta-email-block"
+        href="mailto:dominiodisponivelsp@gmail.com?subject=Interesse em med.ia.br&body=Olá, tenho interesse em adquirir o domínio med.ia.br. Gostaria de conversar sobre condições."
+        id="emailBtn">
+        <div class="cta-email-icon">✉</div>
+        <span class="cta-email-text">dominiodisponivelsp@gmail.com</span>
+      </a>
+
+      <p class="cta-hint">Clique para abrir e-mail · Transferência por Registro.br · Pagamento seguro</p>
+      <p class="copy-feedback" id="copyFeedback">✓ E-mail copiado para a área de transferência</p>
+    </section>
+
+    <footer>
+      <p class="footer-text">
+        <span class="footer-domain">med.ia.br</span> — Domínio ultra-premium disponível para venda<br />
+        Registrado no <strong>Registro.br</strong> · Extensão oficial de IA · Transferência garantida<br />
+        <span style="opacity:0.35; font-size:11px; letter-spacing:0.06em;">© 2026 · Todos os direitos reservados ao atual titular</span>
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById('emailBtn').addEventListener('click', function() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText('dominiodisponivelsp@gmail.com').then(() => {
+          const fb = document.getElementById('copyFeedback');
+          fb.style.display = 'block';
+          setTimeout(() => { fb.style.display = 'none'; }, 3000);
+        }).catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
